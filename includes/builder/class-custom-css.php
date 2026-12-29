@@ -76,7 +76,7 @@ class Custom_CSS {
         /* Save Data */
         if ( isset( $request['_fxb_custom_css'] ) ) {
             if ( $request['_fxb_custom_css'] ) {
-                update_post_meta( $post_id, '_fxb_custom_css', Sanitize::css( $request['_fxb_custom_css'] ) );
+                update_post_meta( $post_id, '_fxb_custom_css', wp_slash( Sanitize::css( $request['_fxb_custom_css'] ) ) );
             } else {
                 delete_post_meta( $post_id, '_fxb_custom_css' );
             }

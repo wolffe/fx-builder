@@ -161,7 +161,8 @@ class Builder {
         foreach ( $meta_map as $key => $sanitizer ) {
             $value = isset( $request[ $key ] ) ? call_user_func( $sanitizer, $request[ $key ] ) : null;
             if ( $value ) {
-                update_post_meta( $post_id, $key, $value );
+                // WordPress strips one level of slashes when saving.
+                update_post_meta( $post_id, $key, wp_slash( $value ) );
                 $saved[ $key ] = $value;
             } else {
                 delete_post_meta( $post_id, $key );
@@ -177,7 +178,7 @@ class Builder {
         ) ?: '';
         $this_post  = [
             'ID'           => $post_id,
-            'post_content' => sanitize_post_field( 'post_content', $pb_content, $post_id, 'db' ),
+            'post_content' => wp_slash( $pb_content ), // wp_update_post() cleans it.
         ];
         /**
          * Prevent infinite loop.

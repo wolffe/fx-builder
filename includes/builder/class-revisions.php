@@ -48,7 +48,7 @@ class Revisions {
         foreach ( self::REVISION_META_KEYS as $key ) {
             $value = get_post_meta( $parent_id, $key, true );
             if ( false !== $value ) {
-                add_metadata( 'post', $post_id, $key, $value );
+                add_metadata( 'post', $post_id, $key, wp_slash( $value ) );
             }
         }
     }
@@ -69,7 +69,7 @@ class Revisions {
         foreach ( self::REVISION_META_KEYS as $key ) {
             $value = get_metadata( 'post', $revision_id, $key, true );
             if ( false !== $value ) {
-                update_post_meta( $post_id, $key, $value );
+                update_post_meta( $post_id, $key, wp_slash( $value ) );
             } else {
                 delete_post_meta( $post_id, $key );
             }
