@@ -34,6 +34,11 @@ class Front {
             return $content;
         }
 
+        /* Until the password is entered, $content is the password form. */
+        if ( post_password_required( $post_id ) ) {
+            return $content;
+        }
+
         $builder = Functions::content( $post_id ); // Item content is already run through wpautop.
         if ( false === $builder ) {
             return $content;
