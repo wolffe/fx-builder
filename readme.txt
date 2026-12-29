@@ -6,7 +6,7 @@ Requires at least: 6.2
 Requires CP: 2.5
 Tested up to: 2.7.4
 Requires PHP: 7.4
-Stable tag: 1.7.7
+Stable tag: 1.7.8
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,6 +19,10 @@ A simple page builder plugin. The one you can actually use.
 Find more tools at [ClassicPress Plugins](https://getbutterfly.com/classicpress-plugins/).
 
 == Changelog ==
+
+= 1.7.8 =
+* Fix backslashes being removed from the content and the Custom CSS on every save, and when a revision is restored
+* Fix the content of password-protected posts being shown before the password is entered
 
 = 1.7.7 =
 * Confirm compatibility with ClassicPress 2.7.4 and PHP 8.6 (the PHP 7.4 minimum is unchanged)
